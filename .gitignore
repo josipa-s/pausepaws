@@ -1,0 +1,6 @@
+node_modules/
+src-tauri/target/
+src-tauri/gen/
+ui/js/
+Cute_Pixel_Animal_Character_Pack/
+plan.md

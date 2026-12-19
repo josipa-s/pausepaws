@@ -1,0 +1,174 @@
+html,
+body {
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  overflow: hidden;
+  user-select: none;
+}
+
+#pet {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  width: 110px;
+  height: 94px;
+  transform: translateX(-200px);
+  visibility: hidden;
+}
+
+#pet.is-visible {
+  visibility: visible;
+}
+
+.pet-frame {
+  width: 100%;
+  height: 100%;
+  transform: scaleX(-1);
+  transform-origin: center;
+}
+
+#pet-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+/* Stepped so the bob only repaints twice a second instead of every frame. */
+#pet.bobbing #pet-image {
+  animation: pet-bob 0.45s steps(1, end) infinite alternate;
+}
+
+@keyframes pet-bob {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-4px);
+  }
+}
+
+.bubble {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 14px);
+  width: 244px;
+  padding: 13px 16px 16px;
+  color: var(--cream);
+  background: var(--dusk);
+  border: 1.5px solid #55447f;
+  border-radius: 12px;
+  box-shadow:
+    0 10px 24px rgb(10 7 20 / 40%),
+    0 2px 0 rgb(10 7 20 / 35%);
+  transform: translateX(-50%);
+  animation: bubble-in 140ms ease-out;
+}
+
+.bubble::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -8px;
+  width: 13px;
+  height: 13px;
+  background: var(--dusk);
+  border-right: 1.5px solid #55447f;
+  border-bottom: 1.5px solid #55447f;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+@keyframes bubble-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.bubble-view {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.bubble-text {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: center;
+}
+
+#start-button {
+  padding: 8px 22px 9px;
+  font-family: var(--font-display);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--night-deep);
+  background: var(--gold);
+  border-radius: 9px;
+  box-shadow: 0 3px 0 var(--gold-deep);
+  transition:
+    background-color 120ms ease,
+    transform 80ms ease,
+    box-shadow 80ms ease;
+}
+
+#start-button:hover {
+  background: var(--gold-hi);
+}
+
+#start-button:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--gold-deep);
+}
+
+#start-button:focus-visible {
+  outline: 2px solid var(--cream);
+  outline-offset: 2px;
+}
+
+.countdown-value {
+  font-family: var(--font-display);
+  font-size: 46px;
+  line-height: 1;
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+}
+
+.progress {
+  width: 100%;
+  height: 12px;
+  background: var(--night-deep);
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 6%);
+  overflow: hidden;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, var(--gold-hi) 0 40%, var(--gold) 40% 100%);
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+.nice-text {
+  font-family: var(--font-display);
+  font-size: 24px;
+  line-height: 1.25;
+  text-align: center;
+  color: var(--gold);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #pet.bobbing #pet-image,
+  .bubble {
+    animation: none;
+  }
+}

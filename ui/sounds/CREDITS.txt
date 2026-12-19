@@ -1,0 +1,16 @@
+PausePaws completion sounds
+
+chime.wav
+  Source: "confirmation_002.wav" from Kenney Interface Sounds (CC0 1.0)
+  https://kenney.nl/assets/interface-sounds
+  Packaged copy: https://github.com/Calinou/kenney-interface-sounds
+  Normalized to -18 dBFS RMS.
+
+sparkle.wav
+  Source: "bonus.wav" from SpritePilot free sound effects, Interface/Pickups (CC0 1.0)
+  https://spritepilot.com/free-game-assets/sound-effects/pickups
+  Normalized to -18 dBFS RMS.
+
+pixel.wav
+  Original for PausePaws: rising C5-E5-G5 square/sine chime, synthesized locally.
+  Released as CC0 1.0.

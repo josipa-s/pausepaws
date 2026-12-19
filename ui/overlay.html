@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>PausePaws</title>
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/overlay.css" />
+  </head>
+  <body>
+    <div id="pet">
+      <section id="bubble" class="bubble" aria-live="polite" hidden>
+        <div id="prompt-view" class="bubble-view">
+          <p id="prompt-text" class="bubble-text">Time for an eye break!</p>
+          <button id="start-button" type="button">Start</button>
+        </div>
+        <div id="countdown-view" class="bubble-view" hidden>
+          <span id="countdown-value" class="countdown-value">20</span>
+          <div class="progress" aria-hidden="true">
+            <div id="progress-bar" class="progress-bar"></div>
+          </div>
+        </div>
+        <div id="nice-view" class="bubble-view" hidden>
+          <span id="nice-text" class="nice-text">Nice!</span>
+        </div>
+      </section>
+      <div id="pet-frame" class="pet-frame" aria-hidden="true">
+        <img
+          id="pet-image"
+          src="sprites/Panda/Panda_1.png"
+          alt=""
+          width="55"
+          height="47"
+        />
+      </div>
+    </div>
+    <script type="module" src="js/overlay.js"></script>
+  </body>
+</html>

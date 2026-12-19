@@ -1,0 +1,68 @@
+@font-face {
+  font-family: "Silkscreen";
+  src: url("../fonts/silkscreen.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* Dusk sill palette: a night sky, a gold sun on the horizon, cream lamplight. */
+:root {
+  --night: #1d1633;
+  --night-deep: #130e24;
+  --dusk: #271e42;
+  --dusk-hi: #33275a;
+  --line: #443569;
+  --cream: #fbefd9;
+  --muted: #a89cc6;
+  --faint: #8b7fae;
+  --gold: #ffcb6b;
+  --gold-hi: #ffd98c;
+  --gold-deep: #b07f33;
+  --rose: #f2917e;
+  --sea: #8fd3c1;
+  --font-display: "Silkscreen", ui-monospace, monospace;
+  --font-body: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--cream);
+  background: var(--night);
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

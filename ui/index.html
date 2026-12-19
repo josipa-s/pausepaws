@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PausePaws</title>
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/settings.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="hero">
+        <div class="sky" aria-hidden="true"></div>
+        <div class="brand">
+          <h1>PausePaws</h1>
+          <p class="tagline">Look away. Let your eyes rest.</p>
+        </div>
+        <div class="stage" aria-hidden="true">
+          <div class="sun"></div>
+          <img
+            id="hero-pet"
+            class="hero-pet"
+            src="sprites/Panda/Panda_1.png"
+            alt=""
+            draggable="false"
+          />
+          <span id="hero-pet-name" class="hero-pet-name">Random</span>
+        </div>
+        <div id="status-pill" class="status" role="status" aria-live="polite">
+          <span id="status-label" class="status-label" hidden></span>
+          <span id="status-text" class="status-value">&hellip;</span>
+        </div>
+        <div class="sill" aria-hidden="true"></div>
+      </header>
+
+      <main class="controls">
+        <section class="pet-panel" aria-labelledby="pet-heading">
+          <div class="section-head">
+            <h2 id="pet-heading">Your break buddy</h2>
+            <p class="hint">Pick who walks in. Hover to see them move.</p>
+          </div>
+          <div
+            id="pet-picker"
+            class="pet-grid"
+            role="radiogroup"
+            aria-label="Pet"
+          ></div>
+        </section>
+
+        <div class="settings-grid">
+          <section class="rhythm-panel" aria-labelledby="rhythm-heading">
+            <h2 id="rhythm-heading">Break rhythm</h2>
+
+            <div class="slider-group">
+              <div class="slider-head">
+                <label class="slider-label" for="interval"
+                  >Remind me every</label
+                >
+                <output id="interval-value" for="interval">20 min</output>
+              </div>
+              <input
+                id="interval"
+                class="slider"
+                type="range"
+                min="1"
+                max="120"
+                step="1"
+                value="20"
+              />
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-head">
+                <label class="slider-label" for="break-seconds"
+                  >Break length</label
+                >
+                <output id="break-seconds-value" for="break-seconds"
+                  >20 s</output
+                >
+              </div>
+              <input
+                id="break-seconds"
+                class="slider"
+                type="range"
+                min="5"
+                max="120"
+                step="1"
+                value="20"
+              />
+            </div>
+          </section>
+
+          <section class="actions-panel" aria-labelledby="actions-heading">
+            <h2 id="actions-heading">Quick actions</h2>
+
+            <div class="actions">
+              <button id="preview-break" class="btn-primary" type="button">
+                Preview break
+              </button>
+              <button id="toggle-pause" class="btn-secondary" type="button">
+                Pause
+              </button>
+              <button id="quit" class="btn-quiet" type="button">Quit</button>
+            </div>
+
+            <label class="toggle-row" for="autostart">
+              <span class="toggle-text">
+                <span class="toggle-title">Launch at login</span>
+                <span class="toggle-hint"
+                  >Start quietly in the tray when you sign in.</span
+                >
+              </span>
+              <input id="autostart" class="toggle-input" type="checkbox" />
+              <span class="toggle-switch" aria-hidden="true"></span>
+            </label>
+
+            <div class="sound-picker">
+              <div class="sound-head">
+                <span id="sound-heading" class="sound-title"
+                  >Completion sound</span
+                >
+                <span class="hint">Click one to preview</span>
+              </div>
+              <div
+                id="sound-options"
+                class="sound-options"
+                role="radiogroup"
+                aria-labelledby="sound-heading"
+              ></div>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <footer class="app-footer">
+        Sprites: &ldquo;Cute Pixel Animal Character Pack&rdquo; &middot; v<span
+          id="app-version"
+          >0.0.0</span
+        >
+      </footer>
+    </div>
+    <script type="module" src="js/settings.js"></script>
+  </body>
+</html>

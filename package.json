@@ -1,0 +1,16 @@
+{
+  "name": "pausepaws",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "ui:build": "tsc -p ui",
+    "ui:watch": "tsc -p ui --watch",
+    "dev": "npm run ui:build && tauri dev",
+    "build": "npm run ui:build && tauri build",
+    "tauri": "tauri"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2",
+    "typescript": "^5"
+  }
+}
