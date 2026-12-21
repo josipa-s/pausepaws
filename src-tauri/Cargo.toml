@@ -27,3 +27,6 @@ windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_UI_Wind
 tauri = { version = "2", features = ["tray-icon", "linux-ksni"] }
 # Session/screensaver/suspend signals for dismissing a break on lock or sleep.
 zbus = "5"
+# GTK widget input shape for click-through; tao calls the GDK method, which
+# GTK overwrites whenever it recalculates the window's client-side decoration.
+gtk = { version = "0.19", features = ["v3_24"] }

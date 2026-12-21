@@ -40,7 +40,9 @@ pub fn show_overlay(window: &WebviewWindow) -> tauri::Result<()> {
 
 #[cfg(not(windows))]
 pub fn show_overlay(window: &WebviewWindow) -> tauri::Result<()> {
-    window.show()
+    window.show()?;
+    // The overlay waits for Start, so it starts click-through.
+    set_click_through(window, true)
 }
 
 /// Makes the overlay a no-activate tool window so it never appears in the
@@ -89,7 +91,78 @@ pub fn set_click_through(window: &WebviewWindow, enabled: bool) -> tauri::Result
     Ok(())
 }
 
-#[cfg(not(windows))]
+/// Lets mouse input fall through the whole overlay.
+///
+/// tao's `set_ignore_cursor_events` calls the GDK window method directly.
+/// GtkWindow keeps its own "csd-region" input shape and rewrites the GDK shape
+/// whenever it recalculates the client-side decoration, which restores a
+/// full-window input region (notably after mapping on Wayland). Using the GTK
+/// widget method stores the shape as the widget's input shape, which GTK
+/// intersects with the CSD region and preserves.
+#[cfg(target_os = "linux")]
+pub fn set_click_through(window: &WebviewWindow, enabled: bool) -> tauri::Result<()> {
+    let shape = if enabled {
+        InputShape::Empty
+    } else {
+        InputShape::Full
+    };
+    apply_input_shape(window, shape)
+}
+
+/// Limits overlay input to the interaction rect (CSS px, window-relative) so
+/// the compositor passes clicks everywhere else through while waiting for
+/// Start. Replaces the cursor poll on Linux, where Wayland exposes no global
+/// pointer position (tao's `cursor_position` returns 0,0).
+#[cfg(target_os = "linux")]
+pub fn set_input_rect(
+    window: &WebviewWindow,
+    x: f64,
+    y: f64,
+    width: f64,
+    height: f64,
+) -> tauri::Result<()> {
+    let left = x.floor() as i32;
+    let top = y.floor() as i32;
+    let right = (x + width).ceil() as i32;
+    let bottom = (y + height).ceil() as i32;
+    apply_input_shape(
+        window,
+        InputShape::Rect(left, top, (right - left).max(1), (bottom - top).max(1)),
+    )
+}
+
+#[cfg(target_os = "linux")]
+enum InputShape {
+    Full,
+    Empty,
+    Rect(i32, i32, i32, i32),
+}
+
+#[cfg(target_os = "linux")]
+fn apply_input_shape(window: &WebviewWindow, shape: InputShape) -> tauri::Result<()> {
+    let target = window.clone();
+    window.run_on_main_thread(move || {
+        use gtk::prelude::*;
+        let Ok(gtk_window) = target.gtk_window() else {
+            return;
+        };
+        let region = match shape {
+            InputShape::Full => None,
+            InputShape::Empty => Some(gtk::cairo::Region::create()),
+            InputShape::Rect(x, y, width, height) => Some(gtk::cairo::Region::create_rectangle(
+                &gtk::cairo::RectangleInt::new(x, y, width, height),
+            )),
+        };
+        gtk_window.input_shape_combine_region(region.as_ref());
+        // Wayland applies a changed input region on the next surface commit;
+        // queue a redraw so the change takes effect even while the pet waits.
+        if let Some(gdk_window) = gtk_window.window() {
+            gdk_window.invalidate_rect(None, false);
+        }
+    })
+}
+
+#[cfg(all(not(windows), not(target_os = "linux")))]
 pub fn set_click_through(window: &WebviewWindow, enabled: bool) -> tauri::Result<()> {
     window.set_ignore_cursor_events(enabled)
 }
