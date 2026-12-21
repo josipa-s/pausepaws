@@ -9,6 +9,7 @@ use crate::{timer, win, AppState};
 
 pub const OVERLAY_LABEL: &str = "overlay";
 const HARD_TIMEOUT_GRACE_SECONDS: u64 = 5 * 60 + 30;
+#[cfg(not(target_os = "linux"))]
 const HIT_POLL_INTERVAL_MS: u64 = 50;
 
 static NEXT_ID: AtomicU64 = AtomicU64::new(1);
@@ -112,7 +113,7 @@ pub fn finish_current(app: &AppHandle) {
 }
 
 /// Stores the interaction island rectangle reported by the frontend and starts
-/// cursor polling. An empty rectangle stops waiting (used on auto-dismiss).
+/// hit-testing it. An empty rectangle stops waiting (used on auto-dismiss).
 pub fn set_hit_rect(app: &AppHandle, rect: HitRect) {
     let valid = rect.x.is_finite()
         && rect.y.is_finite()
@@ -162,6 +163,22 @@ fn stop_waiting(app: &AppHandle) {
     }
 }
 
+#[cfg(target_os = "linux")]
+fn spawn_poller(
+    app: AppHandle,
+    _id: u64,
+    rect: HitRect,
+) -> Option<tauri::async_runtime::JoinHandle<()>> {
+    // Wayland exposes no global cursor position to clients (tao returns 0,0),
+    // so the cursor poll cannot work there. Shape the overlay's input region to
+    // the island instead: the compositor passes every other click through and
+    // hit-tests the island for us. The same GTK widget shape works on X11 too.
+    let window = app.get_webview_window(OVERLAY_LABEL)?;
+    let _ = win::set_input_rect(&window, rect.x, rect.y, rect.width, rect.height);
+    None
+}
+
+#[cfg(not(target_os = "linux"))]
 fn spawn_poller(
     app: AppHandle,
     id: u64,
